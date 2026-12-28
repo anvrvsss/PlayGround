@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+  <meta name="theme-color" content="#101a1c" />
+  <title>Silk Road: Tashkent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}
+  </script>
+</head>
+<body>
+  <div id="game"></div>
+  <div class="vignette"></div>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">✳</div><div><b>SILK ROAD</b><span>TASHKENT · UZBEKISTAN</span></div></div>
+    <div class="top-center"><span class="live-dot"></span><span id="district">OLD TOWN</span><i></i><span id="weather-label">CLEAR SKIES</span></div>
+    <div class="top-actions"><button id="sound-btn" class="icon-button" aria-label="Toggle sound">♫</button><button id="pause-btn" class="icon-button" aria-label="Pause">Ⅱ</button></div>
+  </header>
+  <aside class="mission-card glass">
+    <div class="eyebrow"><span class="mission-icon">✦</span> CURRENT OBJECTIVE <span class="mission-step" id="mission-step">01 / 05</span></div>
+    <h1 id="mission-title">A city to call home</h1>
+    <p id="mission-copy">Explore the streets of Tashkent. Find your ride.</p>
+    <div class="mission-progress"><span id="mission-progress"></span></div>
+    <div class="mission-footer"><span id="mission-distance">◉ &nbsp; Explore the city</span><span id="mission-reward">+250 UZS</span></div>
+  </aside>
+  <div class="right-stack">
+    <div class="minimap-wrap"><canvas id="minimap" width="240" height="240"></canvas><div class="map-compass">N</div><div class="map-label">TASHKENT</div></div>
+    <div class="status-card glass"><div class="status-head"><span>CONDITION</span><span id="time-label">09:42 AM</span></div><div class="health-row"><span class="health-cross">+</span><div class="health-track"><i></i></div><b>100</b></div><div class="status-weather"><span id="weather-icon">☀</span><span id="temperature">24°</span><span class="weather-place">CONTINENTAL · DRY</span></div></div>
+  </div>
+  <div class="location-toast" id="location-toast"><span>✦</span><b>Welcome to Tashkent</b><small>City of friendship</small></div>
+  <div class="center-prompt" id="prompt"></div>
+  <div class="speedometer glass hidden" id="speedometer"><div class="speed-number"><b id="speed">0</b><span>KM/H</span></div><div class="speed-meta"><span id="vehicle-name">CHEVROLET COBALT</span><small>◉ &nbsp; E TO EXIT</small></div></div>
+  <div class="controls-hint" id="desktop-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> MOVE <span>·</span> <kbd>SPACE</kbd> JUMP <span>·</span> <kbd>F</kbd> ROPE <span>·</span> <kbd>E</kbd> ENTER / EXIT <span>·</span> MOUSE LOOK</div>
+  <div class="touch-ui" id="touch-ui">
+    <div class="joystick" id="joystick"><div class="joy-ring"></div><div class="joy-knob" id="joy-knob"></div><span>MOVE</span></div>
+    <div class="touch-actions"><button class="touch-btn rope-touch" data-action="rope"><span>⌁</span><small>ROPE</small></button><button class="touch-btn" data-action="jump"><span>↑</span><small>JUMP</small></button><button class="touch-btn" data-action="run"><span>»</span><small>RUN</small></button><button class="touch-btn enter-touch" data-action="enter"><span>↗</span><small>ENTER</small></button><div class="drive-buttons"><button class="touch-btn" data-action="brake"><span>▼</span><small>BRAKE</small></button><button class="touch-btn" data-action="accelerate"><span>▲</span><small>GO</small></button></div></div>
+  </div>
+  <div class="pause-overlay hidden" id="pause-overlay"><div class="pause-panel glass"><div class="brand-mark big">✳</div><div class="eyebrow">TAKE A BREATHER</div><h2>Paused</h2><p>The streets will be here when you're ready.</p><button id="resume-btn" class="primary-btn">BACK TO THE CITY <span>→</span></button><div class="pause-tip">TIP &nbsp; F to cast your line toward rooftops</div></div></div>
+  <div class="loading-screen" id="loading"><div class="load-brand">✳ &nbsp; SILK ROAD</div><div class="load-city">TASHKENT</div><div class="load-bar"><i></i></div><div class="load-caption">WAKING UP THE CITY…</div></div>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
